@@ -7,7 +7,8 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://seqxio-db.vercel.app/dashboard";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://seqxio-db.vercel.app";
 const siteName = "Seqxio";
 const description =
   "Monitor and manage waste collection operations in real-time.";
@@ -39,29 +40,12 @@ export const metadata = {
   category: "business",
   referrer: "origin-when-cross-origin",
   formatDetection: { email: false, address: false, telephone: false },
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/dashboard" },
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [
-      {
-        url: "/assets/images/meta/favicon-32x32.png",
-        sizes: "32x32",
-        type: "image/png",
-      },
-      {
-        url: "/assets/images/meta/favicon-16x16.png",
-        sizes: "16x16",
-        type: "image/png",
-      },
-      {
-        url: "/assets/images/meta/icon-192.png",
-        sizes: "192x192",
-        type: "image/png",
-      },
-    ],
     apple: [
       {
-        url: "/assets/images/meta/apple-touch-icon.png",
+        url: "/meta/apple-touch-icon.png",
         sizes: "180x180",
         type: "image/png",
       },
@@ -71,12 +55,12 @@ export const metadata = {
     type: "website",
     siteName,
     locale: "en_US",
-    url: "/",
+    url: "/dashboard",
     title: "Seqxio | Dashboard",
     description,
     images: [
       {
-        url: "/assets/images/meta/og-image.png",
+        url: "/meta/og-image.png",
         width: 1200,
         height: 630,
         alt: "Seqxio waste collection dashboard",
@@ -87,7 +71,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Seqxio | Dashboard",
     description,
-    images: ["/assets/images/meta/twitter-image.png"],
+    images: ["/meta/twitter-image.png"],
   },
   robots: {
     index: true,
