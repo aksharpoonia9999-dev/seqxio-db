@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* existing tokens */
+  --color-custom-gray: #f7f7f7;
+  --color-dark-gray: #969696;
+  --color-light-emerald: #7b9182;
+  --color-dark-green: #155234;
+  --color-bright-green: #1f7a4d;
+  --color-light-black: #444444;
+  --color-neon-green: #c5ff93;
+
+  /* new tokens */
+  --color-page: #efefef;
+  --color-mid-green: #227d53;
+  --color-mint: #5dbe8a;
+  --color-mint-light: #b8f2cf;
+  --color-ink: #0d0d0d;
+  --color-body-text: #4a4a4a;
+  --color-line: #e8e8e8;
+  --color-track: #f3f3f3;
+  --color-status-red: #e5383b;
+  --color-status-amber: #f5a524;
+  --color-status-green: #1f7a4d;
+
+  --radius-5: 5px;
+  --radius-10: 10px;
+  --radius-15: 15px;
+  --radius-20: 20px;
+  --radius-25: 25px;
+  --radius-30: 30px;
+
+  --leading-120: 120%;
+  --leading-100: 100%;
+
+  --background-image-gg1: linear-gradient(180deg, #155234 0%, #227d53 100%);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --sidebar-width: 232px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* shared card surface used by every dashboard widget */
+@utility card {
+  border-radius: var(--radius-20);
+  padding: 1rem 1.125rem;
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--color-bright-green);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.chart-bg {
+  background-image: url("../../public/assets/images/svg/Grid.svg");
+}
+.sidebar-download {
+  background-image: url("../../public/assets/images/png/bottom-bg.png");
 }
