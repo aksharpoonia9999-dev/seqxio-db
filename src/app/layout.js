@@ -7,7 +7,7 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://seqxio-db.vercel.app/dashboard";
 const siteName = "Seqxio";
 const description =
   "Monitor and manage waste collection operations in real-time.";
