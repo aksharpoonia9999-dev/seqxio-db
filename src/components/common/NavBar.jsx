@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { SearchIcon, MailIcon, BellIcon, MenuIcon, CommandIcon } from "./Icons";
+import Icons from "./Icons";
 
 const NavBar = ({ onMenuClick }) => {
   const [searchOpen, setSearchOpen] = useState(false);
@@ -16,7 +16,7 @@ const NavBar = ({ onMenuClick }) => {
           aria-label="Open menu"
           className="focus-ring flex cursor-pointer h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-dark-green lg:hidden"
         >
-          <MenuIcon />
+          <Icons icon="menu" />
         </button>
 
         <button
@@ -25,24 +25,24 @@ const NavBar = ({ onMenuClick }) => {
           aria-label="Open search"
           className="focus-ring flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white text-light-black sm:hidden"
         >
-          <SearchIcon className="h-6.25 w-6.25" />
+          <Icons icon="search" className="h-6.25 w-6.25" />
         </button>
 
         <label className="relative hidden h-11 min-w-0 flex-1 items-center rounded-full bg-white sm:flex sm:h-11.5 sm:max-w-79">
-          <SearchIcon className="ml-4 h-6.25 w-6.25 shrink-0 text-light-black" />
+          <Icons icon="search" className="ml-4 h-6.25 w-6.25 shrink-0 text-light-black" />
           <input
             type="search"
             placeholder="Search task"
             className="focus-ring h-full min-w-0 flex-1 bg-transparent px-3 text-base placeholder:text-base text-light-black outline-none! placeholder:text-light-black"
           />
           <span className="mr-3 flex h-6.5 w-full max-w-11.5 items-center justify-center gap-0.5 rounded-5 bg-[#E9E9E9] text-[12px] font-medium leading-100 text-black">
-            <CommandIcon />F
+            <Icons icon="command" />F
           </span>
         </label>
 
         {searchOpen && (
           <div className="absolute inset-x-3 top-1/2 z-10 flex h-11 -translate-y-1/2 items-center rounded-full bg-white shadow-sm sm:hidden">
-            <SearchIcon className="ml-4 h-6.25 w-6.25 shrink-0 text-light-black" />
+            <Icons icon="search" className="ml-4 h-6.25 w-6.25 shrink-0 text-light-black" />
             <input
               type="search"
               autoFocus
@@ -85,7 +85,7 @@ const NavBar = ({ onMenuClick }) => {
             <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-[150%]" />
 
             <span className="relative z-10 flex items-center justify-center transition-colors duration-300 group-hover:text-white">
-              <MailIcon />
+              <Icons icon="mail" />
             </span>
           </button>
 
@@ -99,7 +99,7 @@ const NavBar = ({ onMenuClick }) => {
             <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-[150%]" />
 
             <span className="relative z-10 flex items-center justify-center transition-colors duration-300 group-hover:text-white">
-              <BellIcon />
+              <Icons icon="bell" />
             </span>
           </button>
 

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { PlusIcon, CloseSquareIcon } from "../common/Icons";
+import Icons from "../common/Icons";
 
 const initialRoads = [
   { name: "N Tryon St", status: "bg-status-red" },
@@ -79,7 +79,7 @@ const AddRoadModal = ({ onClose, onAdd }) => {
             aria-label="Close"
             className="focus-ring cursor-pointer rounded-5 transition-transform hover:scale-105"
           >
-            <CloseSquareIcon className="h-6 w-6" />
+            <Icons icon="closeSquare" className="h-6 w-6" />
           </button>
         </div>
 
@@ -204,7 +204,7 @@ const Roads = () => {
           <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-[150%]" />
 
           <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-300 group-hover:text-white">
-            <PlusIcon className="h-3.5 w-3.5" />
+            <Icons icon="plus" className="h-3.5 w-3.5" />
             New
           </span>
         </button>
@@ -230,7 +230,7 @@ const Roads = () => {
                 aria-label={`Remove ${r.name}`}
                 className="focus-ring cursor-pointer hidden rounded-5 transition-transform hover:scale-110 group-hover:block group-focus-within:block pointer-coarse:block"
               >
-                <CloseSquareIcon className="h-4 w-4" />
+                <Icons icon="closeSquare" className="h-4 w-4" />
               </button>
             </div>
           </li>

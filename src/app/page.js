@@ -1,11 +1,5 @@
-import AllDashboard from "@/components/dashboard/AllDashboard";
+import { redirect } from "next/navigation";
 
-const page = () => {
-  return (
-    <>
-      <AllDashboard />
-    </>
-  );
-};
-
-export default page;
+export default function Home() {
+  redirect("/dashboard");
+}

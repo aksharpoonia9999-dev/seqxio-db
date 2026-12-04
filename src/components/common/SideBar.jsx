@@ -1,51 +1,24 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  DashboardIcon,
-  TasksIcon,
-  CalendarIcon,
-  AnalyticsIcon,
-  ReportsIcon,
-  TeamIcon,
-  SettingsIcon,
-  HelpIcon,
-  LogoutIcon,
-  GearCircleIcon,
-  CloseIcon,
-} from "./Icons";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import Icons from "./Icons";
+import { menu, general } from "./navItems";
 
-const menu = [
-  { label: "Dashboard", Icon: DashboardIcon, active: true },
-  { label: "Tasks", Icon: TasksIcon, badge: "12+" },
-  { label: "Calendar", Icon: CalendarIcon },
-  { label: "Analytics", Icon: AnalyticsIcon },
-  { label: "Reports", Icon: ReportsIcon },
-  { label: "Team", Icon: TeamIcon },
-];
-
-const general = [
-  { label: "Settings", Icon: SettingsIcon },
-  { label: "Help", Icon: HelpIcon },
-  { label: "Logout", Icon: LogoutIcon },
-];
-
-const NavItem = ({ label, Icon, active, badge, onClose }) => (
-  <li className="relative">
-    {active && (
-      <span className="absolute -left-5.5 top-1/2 h-10 w-2.25 -translate-y-1/2 rounded-r-full bg-gg1" />
-    )}
-    <a
-      href="#"
-      onClick={onClose}
-      aria-current={active ? "page" : undefined}
-      className={`focus-ring flex items-center gap-3 rounded-10 py-1.25 text-[20px] xl:leading-6 leading-100 transition-colors hover:text-dark-green ${
-        active ? "font-medium text-black" : "text-light-emerald"
-      }`}
-    >
-      <span className="flex h-6.5 w-6.5 shrink-0 items-center justify-center">
-        <Icon />
+const NavItem = ({ label, icon, href, badge, active, onClose }) => {
+  const className = `focus-ring flex w-full items-center gap-3 rounded-10 py-1.25 text-left text-[20px] xl:leading-6 leading-100 transition-colors hover:text-dark-green ${
+    active ? "font-medium text-black" : "text-light-emerald"
+  }`;
+  const content = (
+    <>
+      <span
+        className={`flex h-6.5 w-6.5 shrink-0 items-center justify-center ${
+          active ? "text-dark-green" : ""
+        }`}
+      >
+        <Icons icon={icon} />
       </span>
       <span>{label}</span>
       {badge && (
@@ -53,11 +26,58 @@ const NavItem = ({ label, Icon, active, badge, onClose }) => (
           {badge}
         </span>
       )}
-    </a>
-  </li>
-);
+    </>
+  );
+
+  return (
+    <li className="relative">
+      {href ? (
+        <Link
+          href={href}
+          onClick={onClose}
+          aria-current={active ? "page" : undefined}
+          className={className}
+        >
+          {content}
+        </Link>
+      ) : (
+        <button
+          type="button"
+          onClick={onClose}
+          className={`${className} cursor-pointer`}
+        >
+          {content}
+        </button>
+      )}
+    </li>
+  );
+};
 
 const SideBar = ({ open, onClose }) => {
+  const pathname = usePathname();
+  const navRef = useRef(null);
+  const [indicatorTop, setIndicatorTop] = useState(null);
+  const [animate, setAnimate] = useState(false);
+
+  const isActive = (href) =>
+    href && (pathname === href || pathname.startsWith(href + "/"));
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const li = navRef.current
+        ?.querySelector('[aria-current="page"]')
+        ?.closest("li");
+      setIndicatorTop(li ? li.offsetTop + li.offsetHeight / 2 : null);
+    };
+    place();
+    const raf = requestAnimationFrame(() => setAnimate(true));
+    window.addEventListener("resize", place);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", place);
+    };
+  }, [pathname]);
+
   useEffect(() => {
     if (!open) return;
 
@@ -104,10 +124,10 @@ const SideBar = ({ open, onClose }) => {
           aria-label="Close menu"
           className="focus-ring absolute right-4 top-4 rounded-full p-1 text-dark-green lg:hidden"
         >
-          <CloseIcon />
+          <Icons icon="close" />
         </button>
 
-        <a href="">
+        <Link href="/dashboard">
           <Image
             src="/assets/images/webp/logo.webp"
             alt="Seqxio"
@@ -116,15 +136,33 @@ const SideBar = ({ open, onClose }) => {
             priority
             className="h-auto w-45 mt-4"
           />
-        </a>
+        </Link>
 
-        <nav className="mt-22.5 flex flex-1 flex-col" aria-label="Main">
+        <nav
+          ref={navRef}
+          className="relative mt-22.5 flex flex-1 flex-col"
+          aria-label="Main"
+        >
+          {indicatorTop !== null && (
+            <span
+              aria-hidden="true"
+              style={{ top: indicatorTop }}
+              className={`pointer-events-none absolute -left-5.5 h-10 w-2.25 -translate-y-1/2 rounded-r-full bg-gg1 ${
+                animate ? "transition-[top] duration-300 ease-out" : ""
+              }`}
+            />
+          )}
           <p className="mb-3 text-base xl:leading-6 leading-120 text-light-emerald">
             MENU
           </p>
           <ul className="flex flex-col gap-1.5">
             {menu.map((item) => (
-              <NavItem key={item.label} {...item} onClose={onClose} />
+              <NavItem
+                key={item.label}
+                {...item}
+                active={isActive(item.href)}
+                onClose={onClose}
+              />
             ))}
           </ul>
 
@@ -133,13 +171,18 @@ const SideBar = ({ open, onClose }) => {
           </p>
           <ul className="flex flex-col gap-1.5">
             {general.map((item) => (
-              <NavItem key={item.label} {...item} onClose={onClose} />
+              <NavItem
+                key={item.label}
+                {...item}
+                active={isActive(item.href)}
+                onClose={onClose}
+              />
             ))}
           </ul>
         </nav>
 
         <div className="mt-8 sidebar-download rounded-15 bg-black max-w-54 w-full bg-cover bg-center p-4 text-white">
-          <GearCircleIcon className="h-6 w-6 text-white" />
+          <Icons icon="gearCircle" className="h-6 w-6 text-white" />
           <p className="mt-2 text-[17px] leading-120 font-light">
             <span className="font-semibold">Download</span> our
             <br />

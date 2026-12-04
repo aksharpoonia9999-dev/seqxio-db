@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRightIcon, TriangleUpIcon } from "../common/Icons";
+import Icons from "../common/Icons";
 
 const days = [
   { day: "Mon", full: "Monday", lbs: 214.6 },
@@ -60,7 +60,7 @@ const WasteSummary = () => {
         <div className="mt-4 flex items-center gap-2 whitespace-nowrap text-[12px] leading-100 text-bright-green">
           <span className="flex items-center gap-1 rounded-5 border border-bright-green bg-mint-light/40 px-1.5 py-0.75 text-[11px]">
             200
-            <TriangleUpIcon />
+            <Icons icon="triangleUp" />
           </span>
           Increased from last month
         </div>
@@ -81,7 +81,7 @@ const WasteSummary = () => {
             onChange={setUnit}
           />
           <span className="flex h-6 w-6 ml-auto hover:scale-110 cursor-pointer transition-all duration-300 ease-out items-center justify-center rounded-full border border-ink">
-            <ArrowUpRightIcon />
+            <Icons icon="arrowUpRight" />
           </span>
         </div>
 

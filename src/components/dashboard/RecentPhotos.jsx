@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { PlusIcon, RemoveBadgeIcon } from "../common/Icons";
+import Icons from "../common/Icons";
 
 const initialPhotos = Array.from({ length: 12 }, (_, i) => ({
   id: `default-${i + 1}`,
@@ -93,7 +93,7 @@ const RecentPhotos = () => {
           <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-in-out group-hover:translate-x-[150%]" />
 
           <span className="relative z-10 flex items-center gap-1.5 transition-colors duration-300 group-hover:text-white">
-            <PlusIcon className="h-3.5 w-3.5" />
+            <Icons icon="plus" className="h-3.5 w-3.5" />
             Upload
           </span>
         </button>
@@ -129,7 +129,7 @@ const RecentPhotos = () => {
                   aria-label="Remove photo"
                   className="focus-ring absolute right-1 top-1 cursor-pointer text-status-red opacity-0 transition hover:scale-110 focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100"
                 >
-                  <RemoveBadgeIcon className="h-4 w-4" />
+                  <Icons icon="removeBadge" className="h-4 w-4" />
                 </button>
               </li>
             ))}

@@ -1,4 +1,4 @@
-import { ArrowUpRightIcon, TriangleUpIcon } from "../common/Icons";
+import Icons from "../common/Icons";
 
 const StatCard = ({ title, value, change, variant = "plain" }) => {
   const filled = variant === "filled";
@@ -17,7 +17,7 @@ const StatCard = ({ title, value, change, variant = "plain" }) => {
             filled ? "bg-white text-dark-green" : "border border-ink text-ink"
           }`}
         >
-          <ArrowUpRightIcon />
+          <Icons icon="arrowUpRight" />
         </span>
       </div>
 
@@ -34,7 +34,7 @@ const StatCard = ({ title, value, change, variant = "plain" }) => {
           }`}
         >
           {change}
-          <TriangleUpIcon />
+          <Icons icon="triangleUp" />
         </span>
         <span className={filled ? "text-neon-green" : "text-mid-green"}>
           Increased from last month

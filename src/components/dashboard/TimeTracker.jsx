@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { PauseIcon, PlayIcon, StopIcon } from "../common/Icons";
+import Icons from "../common/Icons";
 
 const pad = (n) => String(n).padStart(2, "0");
 
 const TimeTracker = () => {
-  const [seconds, setSeconds] = useState(0);   
-  const [running, setRunning] = useState(false); 
+  const [seconds, setSeconds] = useState(0);
+  const [running, setRunning] = useState(false);
 
   useEffect(() => {
     if (!running) return;
@@ -43,7 +43,7 @@ const TimeTracker = () => {
           aria-label={running ? "Pause timer" : "Start timer"}
           className="focus-ring cursor-pointer flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink"
         >
-          {running ? <PauseIcon /> : <PlayIcon />}
+          {running ? <Icons icon="pause" /> : <Icons icon="play" />}
         </button>
         <button
           type="button"
@@ -51,7 +51,7 @@ const TimeTracker = () => {
           aria-label="Stop and reset timer"
           className="focus-ring flex cursor-pointer h-10 w-10 items-center justify-center rounded-full bg-status-red text-white"
         >
-          <StopIcon />
+          <Icons icon="stop" />
         </button>
       </div>
     </div>

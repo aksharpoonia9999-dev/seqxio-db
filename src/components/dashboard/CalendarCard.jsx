@@ -2,12 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  ChevronDownIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  CloseSquareIcon,
-} from "../common/Icons";
+import Icons from "../common/Icons";
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 const MONTHS = [
@@ -67,7 +62,7 @@ const NoteModal = ({ dateKey, initialNote, onSave, onClose }) => {
             aria-label="Close"
             className="focus-ring cursor-pointer shrink-0 rounded-5"
           >
-            <CloseSquareIcon className="h-6 w-6" />
+            <Icons icon="closeSquare" className="h-6 w-6" />
           </button>
         </div>
 
@@ -87,33 +82,31 @@ const NoteModal = ({ dateKey, initialNote, onSave, onClose }) => {
         />
 
         <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">
-       <button
-  type="button"
-  onClick={onClose}
-  className="group relative cursor-pointer isolate h-11 overflow-hidden rounded-full border border-dark-green text-[16px] font-semibold text-dark-green transition-shadow duration-500 hover:shadow-[0_0_16px_rgba(21,82,52,0.2)] sm:h-12 focus-ring"
->
-  <span className="absolute inset-0 -z-10 scale-0 rounded-full bg-dark-green transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-150" />
+          <button
+            type="button"
+            onClick={onClose}
+            className="group relative cursor-pointer isolate h-11 overflow-hidden rounded-full border border-dark-green text-[16px] font-semibold text-dark-green transition-shadow duration-500 hover:shadow-[0_0_16px_rgba(21,82,52,0.2)] sm:h-12 focus-ring"
+          >
+            <span className="absolute inset-0 -z-10 scale-0 rounded-full bg-dark-green transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-150" />
 
-  <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-[150%]" />
+            <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-[150%]" />
 
-  <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
-    Cancel
-  </span>
-</button>
+            <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+              Cancel
+            </span>
+          </button>
 
-<button
-  type="button"
-  onClick={() => onSave(text.trim())}
-  className="group relative cursor-pointer isolate h-11 overflow-hidden rounded-full bg-gg1 text-[16px] font-semibold text-white shadow-[0_0_0_rgba(34,197,94,0)] transition-shadow duration-500 hover:shadow-[0_0_22px_rgba(34,197,94,0.4)] sm:h-12 focus-ring"
->
-  <span className="absolute inset-0 -z-10 scale-0 rounded-full bg-bright-green transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-150" />
+          <button
+            type="button"
+            onClick={() => onSave(text.trim())}
+            className="group relative cursor-pointer isolate h-11 overflow-hidden rounded-full bg-gg1 text-[16px] font-semibold text-white shadow-[0_0_0_rgba(34,197,94,0)] transition-shadow duration-500 hover:shadow-[0_0_22px_rgba(34,197,94,0.4)] sm:h-12 focus-ring"
+          >
+            <span className="absolute inset-0 -z-10 scale-0 rounded-full bg-bright-green transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-150" />
 
-  <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-[150%]" />
+            <span className="absolute inset-0 z-0 translate-x-[-150%] skew-x-[-25deg] bg-linear-to-r from-transparent via-white/35 to-transparent transition-transform duration-700 group-hover:translate-x-[150%]" />
 
-  <span className="relative z-10">
-    Save Note
-  </span>
-</button>
+            <span className="relative z-10">Save Note</span>
+          </button>
         </div>
       </div>
     </div>,
@@ -212,7 +205,8 @@ const CalendarCard = () => {
             className="focus-ring flex items-center gap-1.5 rounded-5 text-[17px] font-medium leading-100 sm:text-[18px]"
           >
             {MONTHS[month]} {year}
-            <ChevronDownIcon
+            <Icons
+              icon="chevronDown"
               className={`h-4 w-4 transition-transform ${pickerOpen ? "rotate-180" : ""}`}
             />
           </button>
@@ -226,7 +220,7 @@ const CalendarCard = () => {
                   aria-label="Previous year"
                   className="focus-ring flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-200"
                 >
-                  <ChevronLeftIcon />
+                  <Icons icon="chevronLeft" />
                 </button>
                 <span className="text-[16px] font-semibold">{pickerYear}</span>
                 <button
@@ -235,7 +229,7 @@ const CalendarCard = () => {
                   aria-label="Next year"
                   className="focus-ring flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-200"
                 >
-                  <ChevronRightIcon />
+                  <Icons icon="chevronRight" />
                 </button>
               </div>
 
