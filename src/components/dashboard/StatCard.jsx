@@ -4,7 +4,7 @@ const StatCard = ({ title, value, change, variant = "plain" }) => {
   const filled = variant === "filled";
   return (
     <div
-      className={`card flex h-47 flex-col gap-4 p-4! ${
+      className={`card flex min-h-47 min-w-0 flex-col gap-4 p-4! ${
         filled ? "bg-gg1 text-white" : "bg-white"
       }`}
     >
@@ -25,7 +25,7 @@ const StatCard = ({ title, value, change, variant = "plain" }) => {
         {value}
       </p>
 
-      <div className="flex items-center gap-2 whitespace-nowrap text-[12px] leading-100">
+      <div className="flex flex-wrap items-center gap-2 text-[12px] leading-100">
         <span
           className={`flex items-center gap-1 rounded-5 border px-1.5 py-0.75 text-[11px] ${
             filled

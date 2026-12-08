@@ -41,7 +41,7 @@ const TimeTracker = () => {
           type="button"
           onClick={() => setRunning((r) => !r)}
           aria-label={running ? "Pause timer" : "Start timer"}
-          className="focus-ring cursor-pointer flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink"
+          className="focus-ring cursor-pointer flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink"
         >
           {running ? <Icons icon="pause" /> : <Icons icon="play" />}
         </button>
@@ -49,7 +49,7 @@ const TimeTracker = () => {
           type="button"
           onClick={stop}
           aria-label="Stop and reset timer"
-          className="focus-ring flex cursor-pointer h-10 w-10 items-center justify-center rounded-full bg-status-red text-white"
+          className="focus-ring flex cursor-pointer h-11 w-11 items-center justify-center rounded-full bg-status-red text-white"
         >
           <Icons icon="stop" />
         </button>

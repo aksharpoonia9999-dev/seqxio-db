@@ -91,8 +91,8 @@ const ProjectProgress = () => {
   const activeRing = rings.find((r) => r.label === active);
 
   return (
-    <div className="card bg-white relative p-3.75! xl:h-60.25">
-      <h2 className="text-[18px] font-medium leading-100 sm:text-[19px]">
+    <div className="card bg-white relative p-3.75! xl:pb-0! xl:h-60.25">
+      <h2 className="text-[18px] font-medium xl:leading-6 leading-120 sm:text-[19px]">
         Project Progress
       </h2>
 
@@ -120,7 +120,7 @@ const ProjectProgress = () => {
 
       <div
         ref={wrapRef}
-        className="relative mx-auto mt-3 w-full max-w-[320px] sm:mx-0 sm:ml-0.5"
+        className="relative mx-auto mt-3.75 w-full max-w-83.25 sm:mx-0 sm:ml-0.5"
       >
         <svg
           viewBox="0 0 320 166"
@@ -171,7 +171,6 @@ const ProjectProgress = () => {
             );
           })}
 
-          {/* % labels */}
           {rings.map((ring, i) => {
             const p = labelPos(ring, i);
             const dimmed = active && active !== ring.label;

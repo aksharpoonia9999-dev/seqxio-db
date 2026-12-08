@@ -14,7 +14,7 @@ const AllDashboard = () => (
   <>
     <DashHeader />
 
-    <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4 xl:h-47">
+    <section className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-4">
       <StatCard title="Total Projects" value="24" change="5" variant="filled" />
       <StatCard title="Ended Projects" value="10" change="6" />
       <WasteSummary />
